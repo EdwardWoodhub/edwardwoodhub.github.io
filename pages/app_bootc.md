@@ -1,5 +1,5 @@
 ---
-title: bootc的进化
+title: bootc的演化
 full_width: true
 ---
 
@@ -32,5 +32,7 @@ full_width: true
 * **下一代 `bootc`（1–2 年内成熟）：** 上游正通过 **原生 `composefs`（去 OSTree 化）+ 标准 UKI（去 GRUB 胶水化）** 进行自我革命。虽然 Elemental 和 NixOS 官方不会归顺，但社区和个人自建玩家很快就能以极低胶水成本将 Debian、openSUSE 或 Nix 产物接入新版 `bootc`。
 * **生态博弈：** 微软（Azure Linux、WSL 官方支持 Fedora、挖走 systemd 之父 Lennart）与红帽在商业上互补、在底层话语权上互卷。最终格局大概率是：**微软/systemd 阵营赢得底层安全规范（UKI、TPM2、`dm-verity`）并守住高安全垂直场景，而红帽的新版 `bootc` 凭借 OCI 容器惯性与吸纳 UKI/`composefs`，吃下通用不可变 Linux 的分发入口与开发者心智。**
 
+### 补充
 
+[Relationship with other projects - bootc](https://bootc.dev/bootc/bootc-relationships.7.html)
 
