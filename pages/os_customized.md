@@ -12,8 +12,10 @@ Just For Fun.
 | nix-build             | [EdwardWoodhub/my-nixos-cli-bootc](https://github.com/EdwardWoodhub/my-nixos-cli-bootc) | | [EdwardWoodhub/my-nixos-xfce](https://github.com/EdwardWoodhub/my-nixos-xfce) <br> [EdwardWoodhub/my-nixos-lxqt](https://github.com/EdwardWoodhub/my-nixos-lxqt)| 
 
 <style>
-  :global(table) { border-collapse: collapse; width: 100%; }
+  :global(table) { border: 2px solid #9ca3af; border-collapse: collapse; width: 100%; }
   :global(th), :global(td) { border: 1px solid #d1d5db; padding: 8px 12px; }
-  :global(th), :global(td:first-child) { text-align: center; }
+  :global(th), :global(td:first-child) { text-align: center; font-weight: bold; }
+  :global(thead tr) { border-bottom: 2px solid #9ca3af; }
+  :global(th:first-child), :global(td:first-child) { border-right: 2px solid #9ca3af; }
   :global(td:not(:first-child)) { text-align: left; }
 </style>
