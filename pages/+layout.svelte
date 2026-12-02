@@ -5,10 +5,12 @@
 	import { onMount, afterUpdate } from 'svelte';
 	export let data;
 
-	// 自动为全站普通 Markdown 表格包裹横向/纵向可滚动容器，无需改动任何 .md 文件
+	// 自动为全站普通 Markdown 表格包裹横向/纵向可滚动容器，排除 Evidence 内置 DataTable
 	function wrapMarkdownTables() {
 		if (typeof document === 'undefined') return;
-		const tables = document.querySelectorAll('.markdown table:not([class*="data-table"]), main table:not([class*="data-table"])');
+		const tables = document.querySelectorAll(
+			'.markdown table:not([class*="data-table"]), main table:not([class*="data-table"])'
+		);
 		tables.forEach((table) => {
 			if (!table.parentElement?.classList.contains('matrix-scroll-wrapper')) {
 				const wrapper = document.createElement('div');
@@ -28,40 +30,63 @@
 </EvidenceDefaultLayout>
 
 <style>
-	/* 1. 外层可滚动容器：支持手机端手指左右滑动 + 长表格上下滑动 */
+	/* 0. 定义白天与黑夜模式的颜色变量 */
+	:global(.matrix-scroll-wrapper) {
+		--matrix-bg: #ffffff;
+		--matrix-header-bg: #f9fafb;
+		--matrix-corner-bg: #f3f4f6;
+		--matrix-border-outer: #9ca3af;
+		--matrix-border-inner: #d1d5db;
+		--matrix-text: inherit;
+	}
+
+	/* 适配 Evidence / Tailwind 黑夜模式（兼容 .dark 与 data-theme="dark"） */
+	:global(html.dark .matrix-scroll-wrapper),
+	:global(.dark .matrix-scroll-wrapper),
+	:global([data-theme="dark"] .matrix-scroll-wrapper) {
+		--matrix-bg: #111827;          /* 深灰黑底色 */
+		--matrix-header-bg: #1f2937;   /* 表头/首列略亮底色 */
+		--matrix-corner-bg: #374151;   /* 左上角交叉格底色 */
+		--matrix-border-outer: #6b7280;/* 粗交叉线与外框 */
+		--matrix-border-inner: #374151;/* 细网格线 */
+		--matrix-text: #f3f4f6;        /* 浅灰白文字 */
+	}
+
+	/* 1. 外层可滚动容器：支持手机端左右滑动 + 长表格上下滑动 */
 	:global(.matrix-scroll-wrapper) {
 		width: 100%;
 		max-width: 100%;
-		max-height: 75vh; /* 超过屏幕高度 75% 时开启内部上下滚动以触发第一行吸顶 */
+		max-height: 75vh;
 		overflow: auto;
-		-webkit-overflow-scrolling: touch; /* iOS 丝滑惯性滚动 */
-		border: 2px solid #9ca3af; /* 替代外框，防止 sticky 滚动时外框断开 */
+		-webkit-overflow-scrolling: touch;
+		border: 2px solid var(--matrix-border-outer);
 		margin: 1rem 0;
-		background-color: #ffffff;
+		background-color: var(--matrix-bg);
+		color: var(--matrix-text);
 	}
 
-	/* 2. 表格本体：使用 separate + border-spacing: 0 确保 sticky 冻结列/行边框不消失 */
+	/* 2. 表格本体：separate + border-spacing: 0 保障 sticky 冻结行列边框不丢失 */
 	:global(.matrix-scroll-wrapper table) {
 		border-collapse: separate;
 		border-spacing: 0;
-		width: max-content; /* 手机端允许撑开实际宽度触发横向滑动 */
-		min-width: 100%;    /* 桌面端依然铺满全宽 */
+		width: max-content;
+		min-width: 100%;
 		margin: 0;
 	}
 
-	/* 3. 通用单元格网格线（用右边框+下边框拼接，避免双线加粗） */
+	/* 3. 通用单元格网格线（不透明背景防止滑动时底层文字透出） */
 	:global(.matrix-scroll-wrapper th),
 	:global(.matrix-scroll-wrapper td) {
-		border-right: 1px solid #d1d5db;
-		border-bottom: 1px solid #d1d5db;
+		border-right: 1px solid var(--matrix-border-inner);
+		border-bottom: 1px solid var(--matrix-border-inner);
 		padding: 8px 12px;
-		background-color: #ffffff; /* 必须设置不透明背景色，否则滑动时底层文字会透出来 */
+		background-color: var(--matrix-bg);
 	}
 
-	/* 去掉最右列和最底行的多余内边框，与外容器边框贴合 */
 	:global(.matrix-scroll-wrapper tr > *:last-child) {
 		border-right: none;
 	}
+
 	:global(.matrix-scroll-wrapper tbody tr:last-child > td) {
 		border-bottom: none;
 	}
@@ -71,8 +96,8 @@
 		position: sticky;
 		top: 0;
 		z-index: 20;
-		background-color: #f9fafb;
-		border-bottom: 2px solid #9ca3af;
+		background-color: var(--matrix-header-bg);
+		border-bottom: 2px solid var(--matrix-border-outer);
 		text-align: center;
 		font-weight: bold;
 	}
@@ -83,19 +108,19 @@
 		position: sticky;
 		left: 0;
 		z-index: 10;
-		background-color: #f9fafb;
-		border-right: 2px solid #9ca3af;
+		background-color: var(--matrix-header-bg);
+		border-right: 2px solid var(--matrix-border-outer);
 		text-align: center;
 		font-weight: bold;
 	}
 
-	/* 6. 左上角交叉单元格（同时固定在顶部和左侧，层级最高） */
+	/* 6. 左上角交叉单元格（同时固定在顶部和左侧，最高层级） */
 	:global(.matrix-scroll-wrapper thead th:first-child) {
 		z-index: 30;
-		background-color: #f3f4f6;
+		background-color: var(--matrix-corner-bg);
 	}
 
-	/* 7. 其余内容单元格左对齐，并防止过窄挤压 */
+	/* 7. 其余内容单元格左对齐 */
 	:global(.matrix-scroll-wrapper td:not(:first-child)) {
 		text-align: left;
 		min-width: 160px;
