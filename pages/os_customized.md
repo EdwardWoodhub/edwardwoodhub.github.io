@@ -11,4 +11,9 @@ Just For Fun.
 | elemental build-iso   | | [EdwardWoodhub/my-opensuse-cli](https://github.com/EdwardWoodhub/my-opensuse-cli) <br> [EdwardWoodhub/my-opensuse-lxqt](https://github.com/EdwardWoodhub/my-opensuse-lxqt) <br> [EdwardWoodhub/my-opensuse-lxqt-cloud](https://github.com/EdwardWoodhub/my-opensuse-lxqt-cloud) <br> [EdwardWoodhub/my-opensuse-lxqt-cloud-plus](https://github.com/EdwardWoodhub/my-opensuse-lxqt-cloud-plus) <br> [EdwardWoodhub/my-suse-xfce](https://github.com/EdwardWoodhub/my-suse-xfce) <br> [EdwardWoodhub/my-suse-lxqt](https://github.com/EdwardWoodhub/my-suse-lxqt) | | 
 | nix-build             | [EdwardWoodhub/my-nixos-cli-bootc](https://github.com/EdwardWoodhub/my-nixos-cli-bootc) | | [EdwardWoodhub/my-nixos-xfce](https://github.com/EdwardWoodhub/my-nixos-xfce) <br> [EdwardWoodhub/my-nixos-lxqt](https://github.com/EdwardWoodhub/my-nixos-lxqt)| 
 
-
+<style>
+  :global(table) { border-collapse: collapse; width: 100%; }
+  :global(th), :global(td) { border: 1px solid #d1d5db; padding: 8px 12px; }
+  :global(th), :global(td:first-child) { text-align: center; }
+  :global(td:not(:first-child)) { text-align: left; }
+</style>
