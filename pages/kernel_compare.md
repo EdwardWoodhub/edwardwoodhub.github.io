@@ -1,5 +1,5 @@
 ---
-title: 发行版内核比较
+title: 内核比较(多家发行版)
 full_width: true
 ---
 
