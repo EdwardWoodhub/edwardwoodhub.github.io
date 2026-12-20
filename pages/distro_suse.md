@@ -1,5 +1,5 @@
 ---
-title: SUSE发行版合并演变表
+title: 发行版演变表(SUSE)
 full_width: true
 ---
 
