@@ -1,5 +1,5 @@
 ---
-title: 生气了
+title: 歌曲(生气了)
 full_width: true
 ---
 
