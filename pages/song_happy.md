@@ -1,5 +1,5 @@
 ---
-title: 欢快
+title: 歌曲(欢快)
 full_width: true
 ---
 
