@@ -1,5 +1,5 @@
 ---
-title: 视频(开心动物）
+title: 视频(开心动物)
 full_width: true
 ---
 
