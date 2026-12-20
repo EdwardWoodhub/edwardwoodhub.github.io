@@ -1,5 +1,5 @@
 ---
-title: AI输出的可复现性
+title: AI输出可复现性
 full_width: true
 ---
 
