@@ -1,5 +1,5 @@
 ---
-title: 信心
+title: 歌曲(信心)
 full_width: true
 ---
 
