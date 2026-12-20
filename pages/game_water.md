@@ -1,5 +1,5 @@
 ---
-title: 与水相关的游戏
+title: 游戏(与水相关)
 full_width: true
 ---
 
